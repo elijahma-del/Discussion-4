@@ -66,6 +66,12 @@ class Order:
             * else set it
         """
         # TODO
+        # TODO
+        itemExists = self.find_item(item.name)
+        if itemExists:
+            itemExists.stock  += item.stock
+        else:
+            self.items.append(item)
         pass
 
     def __str__(self):
