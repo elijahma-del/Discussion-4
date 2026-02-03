@@ -66,7 +66,7 @@ class Order:
             * else set it
         """
         # TODO
-        if quanity <= 0:
+        if quantity <= 0:
             return
         if item_name in self.lines:
             self.lines[item_name] += quantity
@@ -135,6 +135,22 @@ class Warehouse:
         Return: backorder dictionary item_name -> remaining_qty (only include items with remaining_qty > 0)
         """
         # TODO
+    def fulfill_order(self, order):
+        backorder = {}
+        for item_name, quantity in order.lines.items():
+            item = self.find_item(item_name)
+        
+            if item is None:
+                backorder[item_name] = quantity
+            elif item.stock < quantity:
+                remaining = quantity - item.stock
+                item.sell(item.stock)  # sell what we have
+                backorder[item_name] = remaining
+            else:
+                item.sell(quantity)
+    
+        return backorder
+
         pass
 
     # ==============================
